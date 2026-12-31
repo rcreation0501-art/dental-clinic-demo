@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<title>Smile dental clinic</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Sample dental clinic website with 3D treatments and booking by chat.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gabarito:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--blush:#ffc9bd;--pale:#ffe9e3;--coral:#ff7f69;--cobalt:#2a3cff;--ink:#2a0d1c;--soft:#6b4654;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--white);color:var(--ink);font:17px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;font-weight:700;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.4vw,68px)}h2{font-size:clamp(32px,4vw,50px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:60ch}canvas{display:block;width:100%;height:100%;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .7s}canvas.ready{opacity:1}canvas:active{cursor:grabbing}
+.wrap{max-width:1240px;margin:auto;padding-inline:max(5vw,18px)}.band{padding-block:clamp(56px,7vw,104px)}
+button,.btn{font:600 16px/1.2 Figtree,sans-serif;min-height:48px;padding:12px 22px;border:0;border-radius:99px;background:var(--cobalt);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;transition:transform .15s,background .15s}
+button:hover,.btn:hover{transform:translateY(-1px)}button:active{transform:scale(.98)}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.line{background:#fff;color:var(--ink)}svg{flex:none}
+.note{background:var(--ink);color:#fff;font-size:14px;text-align:center;padding:8px 16px}.note p{max-width:none}
+header{position:sticky;top:0;z-index:20;background:var(--blush)}header .wrap{display:flex;align-items:center;gap:28px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px/1.1 Gabarito,sans-serif;color:inherit;text-decoration:none;margin-right:auto}
+nav{display:flex;gap:26px}nav a{color:inherit;text-decoration:none;font-weight:600;padding:10px 0}nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.hero{background:var(--blush);position:relative;overflow:clip}
+.hero .disc{position:absolute;width:min(50vw,740px);aspect-ratio:1;border-radius:50%;background:var(--coral);right:-3vw;top:50%;translate:0 -50%}
+.hero canvas{position:absolute;inset:0}
+.hero .wrap{position:relative;display:grid;align-content:center;min-height:min(640px,calc(100svh - 108px));padding-block:48px;pointer-events:none}.hero .wrap>*{max-width:540px;pointer-events:auto}
+.hero p{font-size:19px;margin:22px 0 30px;max-width:36ch}.row{display:flex;flex-wrap:wrap;gap:12px}
+.facts{background:var(--ink);color:#fff}.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;padding-block:26px}.facts b{display:block;font:700 20px/1.25 Gabarito,sans-serif}.facts span{color:#f5cfc6;font-size:15.5px}
+.care{background:var(--cobalt);color:#fff}.care .top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end;margin-bottom:28px}.care .top p{color:#e2e5ff}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}.tabs button{background:#1d2cd1;color:#fff}.tabs [aria-selected=true]{background:#fff;color:var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);margin-top:18px;border-radius:32px;overflow:hidden;background:var(--blush);color:var(--ink)}
+.view{height:520px;background:radial-gradient(circle at 50% 46%,#ffe4dc 0,#ffc9bd 62%)}
+.say{background:#fff;padding:36px 32px;display:flex;flex-direction:column;gap:16px}.say h3{font-size:30px}.say dl{margin:0;display:grid;gap:12px}.say dt{font-size:14.5px;color:var(--soft)}.say dd{margin:0;font-weight:600}.say .btn,.say>button{margin-top:auto;align-self:start}
+.play{display:flex;gap:14px;align-items:center}.play button{width:48px;padding:0;flex:none}
+.care :focus-visible{outline-color:#ffb7a8}
+input[type=range]{appearance:none;flex:1;height:44px;margin:0;background:none;cursor:pointer}input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--coral) var(--p,0%),#f3dcd6 var(--p,0%))}input[type=range]::-moz-range-track{height:8px;border-radius:9px;background:#f3dcd6}input[type=range]::-moz-range-progress{height:8px;border-radius:9px;background:var(--coral)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--ink);border:4px solid #fff;box-shadow:0 2px 8px #2a0d1c55}input[type=range]::-moz-range-thumb{width:22px;height:22px;border-radius:50%;background:var(--ink);border:4px solid #fff}
+.more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 36px;margin-top:44px}.more h3{margin-bottom:6px}.more p{color:#e2e5ff;font-size:16px}
+.room{background:var(--pale)}.room .top{display:flex;flex-wrap:wrap;gap:20px 40px;justify-content:space-between;align-items:end;margin-bottom:26px}.room .view{height:min(620px,74vh);border-radius:32px;overflow:hidden;background:linear-gradient(#ffd5cb,#ffe4dc)}
+.room .tabs button{background:#fff;color:var(--ink)}.room .tabs [aria-pressed=true]{background:var(--ink);color:#fff}.cap{font-size:15px;color:var(--soft);margin-top:14px}
+.doc{background:var(--coral);overflow:clip}.doc .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:48px;align-items:end}.doc .pic{height:560px;position:relative}.doc .pic:before{content:"";position:absolute;inset:12% 4% -30%;border-radius:50% 50% 0 0;background:#ffb7a8}.doc canvas{position:relative}
+.doc .txt{padding-block:clamp(56px,7vw,96px);align-self:center}.doc ul{list-style:none;margin:26px 0 30px;padding:0;display:grid;gap:14px}.doc li{padding-left:36px;position:relative;font-weight:500}.doc li svg{position:absolute;left:0;top:2px}.doc .txt>p{font-size:18.5px;margin-top:16px}.doc .cap{color:var(--ink);font-size:15px}
+.chat .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:64px;align-items:center;justify-content:space-between}.steps{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:22px;max-width:52ch}.steps b{display:block;font:700 21px/1.25 Gabarito,sans-serif}.steps span{color:var(--soft)}
+.phone{background:var(--ink);border-radius:46px;padding:12px;box-shadow:0 30px 60px #2a0d1c33;height:640px}.phone .wa{height:100%;border-radius:35px}
+.wa{display:flex;flex-direction:column;overflow:hidden;background:#efe7de;color:#111b21;font-size:15.5px;line-height:1.4}.wa-head{display:flex;align-items:center;gap:10px;background:#075e54;color:#fff;padding:12px 10px 12px 14px}.wa-pic{width:40px;height:40px;border-radius:50%;background:var(--coral) center/24px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23fff'%3E%3Cpath d='M7 2C4 2 2.500 4.500 3 8c.4 2.600 1.300 3.600 1.700 6.500C5.200 18 5.600 22 7.500 22c2.200 0 1.700-7 4.500-7s2.300 7 4.500 7c1.900 0 2.300-4 2.800-7.500.4-2.900 1.300-3.900 1.700-6.500.5-3.500-1-6-4-6-2.200 0-3 1-5 1s-2.800-1-5-1z'/%3E%3C/svg%3E")}
+.wa-who{flex:1;line-height:1.25}.wa-who strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wa-who span{font-size:13px;opacity:.9}.wa-x{min-height:44px;width:44px;padding:0;background:none;font-size:20px}
+.wa-log{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:7px;overscroll-behavior:contain}.wa-note{align-self:center;background:#fdf4c5;border-radius:8px;padding:5px 11px;font-size:13px;text-align:center}
+.wa-msg{align-self:flex-start;max-width:84%;background:#fff;border-radius:4px 12px 12px;padding:7px 11px;white-space:pre-line;overflow-wrap:anywhere}.wa-msg.me{align-self:flex-end;background:#d9fdd3;border-radius:12px 4px 12px 12px}.wa-msg time{display:block;text-align:right;font-size:12px;color:#5a6b73;margin-top:1px}
+.wa-dots{display:flex;gap:5px;padding:14px}.wa-dots i{width:7px;height:7px;border-radius:50%;background:#8696a0;animation:dot 1s infinite}.wa-dots i:nth-child(2){animation-delay:.15s}.wa-dots i:nth-child(3){animation-delay:.3s}@keyframes dot{50%{transform:translateY(-4px)}}
+.wa-quick{display:flex;flex-wrap:wrap;gap:7px;padding:4px 12px 10px}.wa-quick:empty{display:none}.wa-quick button{min-height:44px;padding:8px 15px;background:#fff;color:#075e54;font-size:15px}.wa-form{display:flex;gap:8px;padding:8px 10px 12px}.wa-form input{flex:1;border:0;border-radius:99px;padding:0 17px;font:16px Figtree,sans-serif;background:#fff;color:#111b21;height:46px}.wa-form button{width:46px;min-height:46px;padding:0;background:#008069}
+.wa-pop{position:fixed;z-index:50;right:20px;bottom:70px;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 90px));border-radius:24px;box-shadow:0 24px 70px #2a0d1c66}.wa-pop[hidden]{display:none}
+.visit{background:var(--blush)}.visit .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}.hours{width:100%;border-collapse:collapse;margin:26px 0;font-size:18px}.hours td{padding:13px 0;border-bottom:2px solid #f3a898}.hours td:last-child{text-align:right;font-weight:600}
+details{border-bottom:2px solid #f3a898}summary{cursor:pointer;font:700 20px/1.3 Gabarito,sans-serif;padding:17px 34px 17px 0;list-style:none;position:relative}summary::-webkit-details-marker{display:none}summary:after{content:"+";position:absolute;right:4px;top:12px;font-size:28px;line-height:1.2}[open] summary:after{content:"–"}details p{padding-bottom:18px}
+.find{background:var(--pale)}.find .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:48px;align-items:center}.find address{font-style:normal;font-size:19px;margin-top:24px}.find .row{margin-top:26px}.find iframe{width:100%;height:420px;border:0;border-radius:28px;background:var(--blush)}
+footer{background:var(--ink);color:#fff}footer .wrap{padding-block:48px;display:flex;flex-wrap:wrap;gap:24px 60px;justify-content:space-between;align-items:center}footer p{color:#f5cfc6;font-size:15.5px}
+.float{position:fixed;right:18px;bottom:76px;z-index:30;background:#1da851;box-shadow:0 8px 24px #2a0d1c44;width:60px;height:60px;padding:0}
+.float[hidden]{display:none}.no3d canvas{display:none}.no3d .view,.no3d .pic{display:none}
+.hero .wrap{z-index:1}.doc .pic:before{display:none}.no3d .doc .pic{display:block}.face{position:absolute;inset:0;margin:0 auto;max-width:520px;overflow:hidden;border-radius:28px 28px 0 0;background:#d9dde2}.face video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;}.face figcaption{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 20px;display:grid;gap:12px;justify-items:center;text-align:center;background:linear-gradient(transparent,rgba(8,14,34,.82));color:#fff;font-weight:600;font-size:18px}.face .hear{display:inline-flex;align-items:center;gap:10px;background:#fff;color:var(--ink);white-space:nowrap}.face .hear[hidden]{display:none}
+@media(min-width:761px) and (max-width:1400px){.hero .wrap>*{max-width:39vw}}
+@media(max-width:980px){nav{display:none}.stage,.care .top,.chat .wrap,.visit .wrap,.find .wrap{grid-template-columns:minmax(0,1fr)}.find iframe{height:340px}.view{height:430px}.more{grid-template-columns:repeat(2,minmax(0,1fr))}.phone{width:100%;max-width:400px;margin:auto}.chat .wrap{gap:40px}}
+@media(max-width:760px){body{font-size:16.5px}.hero .wrap{min-height:0;padding-block:32px 0}.hero p{font-size:17.5px;margin:16px 0 22px}.hero canvas{position:relative;height:400px}.hero .disc{width:112vw;right:-6vw;top:auto;bottom:-40vw;translate:none}.hero .wrap>*{max-width:none}
+.facts .wrap{grid-template-columns:minmax(0,1fr);gap:16px}.doc .wrap{grid-template-columns:minmax(0,1fr);gap:0}.doc .txt{padding-bottom:12px}.doc .pic{height:430px;order:2}.view{height:350px}.room .view{height:400px}.say{padding:26px 22px}.stage,.room .view{border-radius:24px}.logo{font-size:18px}header .wrap{height:64px;gap:12px}header button{padding-inline:16px}.phone{height:600px;border-radius:38px;padding:8px}.phone .wa{border-radius:31px}}
+@media(max-width:460px){.more{gap:22px 20px}.more h3{font-size:19px}.wa-pop{right:12px;bottom:66px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){header button[data-chat]{font-size:14px;padding:10px 13px;min-height:44px;white-space:nowrap;flex:none}}
+.face{user-select:none;-webkit-user-select:none}#says{min-height:2.6em;display:grid;align-items:end;max-width:22em}.bars{display:none;gap:3px;align-items:center;height:20px}.bars>i{width:3px;height:100%;border-radius:2px;background:currentColor;animation:talk .7s ease-in-out infinite alternate}.bars>i:nth-child(2){animation-delay:-.45s}.bars>i:nth-child(3){animation-delay:-.2s}.bars>i:nth-child(4){animation-delay:-.6s}.talking .bars{display:inline-flex}.talking .hear svg{display:none}@keyframes talk{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+</style>
+</head>
+<body>
+<div class="note"><p>Sample website by Sandip Burnwal. Names, timings and pictures are examples.</p></div>
+<header><div class="wrap">
+<a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 24 24" fill="#2a3cff" aria-hidden="true"><path d="M7 2C4 2 2.500 4.500 3 8c.4 2.600 1.300 3.600 1.700 6.500C5.200 18 5.600 22 7.500 22c2.200 0 1.700-7 4.500-7s2.300 7 4.500 7c1.900 0 2.300-4 2.800-7.500.4-2.900 1.300-3.900 1.700-6.500.5-3.500-1-6-4-6-2.200 0-3 1-5 1s-2.800-1-5-1z"/></svg><span data-name>Smile Dental Clinic</span></a>
+<nav aria-label="Main"><a href="#care">Treatments</a><a href="#room">Clinic</a><a href="#doctor">Doctor</a><a href="#visit">Timings</a><a href="#find">Find us</a></nav>
+<button data-chat="">Book appointment</button></div></header>
+<main id="top">
+<section class="hero"><div class="disc"></div><div class="wrap"><h1>See your treatment before it starts</h1><p>Turn the tooth, play each treatment in 3D, then book your visit by chat in under a minute.</p><div class="row"><button data-chat="">Book appointment</button><a class="btn line" href="#care">Play a treatment</a></div></div><canvas data-scene="hero" role="img" aria-label="A glossy 3D tooth with a toothbrush, an implant and a crown floating around it. Drag to turn."></canvas></section>
+<section class="facts"><div class="wrap"><div><b>Open Monday to Saturday</b><span>10 am to 1 pm, 5 pm to 8 pm</span></div><div><b>Cost told before we begin</b><span>Nothing starts without your yes</span></div><div><b>Reminders on WhatsApp</b><span>So a visit is hard to forget</span></div></div></section>
+
+<section class="care band" id="care"><div class="wrap">
+<div class="top"><h2>Watch what happens in the chair</h2><p>Pick a treatment and move the slider at your own speed. Drag the picture to look from another side.</p></div>
+<div class="tabs" role="tablist" aria-label="Treatments" id="tabs"></div>
+<div class="stage"><div class="view"><canvas data-scene="care" role="img" aria-label="3D animation of the chosen treatment"></canvas></div>
+<div class="say" role="tabpanel" aria-live="off"><h3 id="cT"></h3><p id="cP"></p><dl><div><dt>Usual time</dt><dd id="cW"></dd></div><div><dt>How it feels</dt><dd id="cF"></dd></div></dl>
+<div class="play"><button id="play" aria-label="Pause"></button><input type="range" id="step" min="0" max="100" value="0" aria-label="Move through the treatment"></div><button id="cB" data-chat="Cleaning"></button></div></div>
+<div class="more" id="more"></div></div></section>
+
+<section class="room band" id="room"><div class="wrap"><div class="top"><h2>Look around the clinic</h2><div class="tabs" role="group" aria-label="Places in the clinic" id="spots"></div></div><div class="view"><canvas data-scene="room" role="img" aria-label="3D view of a dental room with a blue chair, a lamp, an X-ray screen and a wash area. Drag to look around."></canvas></div><p class="cap">A sample room. Photos or a video of your own clinic can go here.</p></div></section>
+
+<section class="doc" id="doctor"><div class="wrap"><div class="pic"><figure class="face"><video id="doc-video" src="doctor.mp4" poster="doctor-poster.webp" width="720" height="1280" muted loop playsinline disablepictureinpicture preload="none" aria-label="Sample doctor in a white coat, talking to the patient"></video><figcaption><span id="says" aria-live="off">Your photo or video will be here</span><button type="button" class="hear" id="hear"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a7.500 7.500 0 0 1 0 11"/></svg><i class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></i><span>Tap to hear the doctor</span></button></figcaption></figure></div>
+<div class="txt"><h2>A doctor who explains first</h2><p>You see the problem on the screen, hear the choices, and decide without hurry.</p><ul id="ticks"></ul><button data-chat="">Book appointment</button><p class="cap" style="margin-top:22px">Sample doctor, made with AI. Your photo, name, degree and registration number go here.</p></div></div></section>
+
+<section class="chat band" id="chat"><div class="wrap"><div><h2>Patients book by chat, even at 9 pm</h2><ol class="steps"><li><b>Patient says what is wrong</b><span>One tap: cleaning, pain, braces, implant.</span></li><li><b>Picks a doctor, a day and a free time</b><span>Or simply takes any available doctor.</span></li><li><b>Gets a reminder before the visit</b><span>And can change the time in the same chat.</span></li></ol><p class="cap" style="margin-top:28px">Try it on the phone here. This is a demo, so nothing is sent or saved.</p></div><div class="phone"><div data-wa-chat></div></div></div></section>
+
+<section class="visit band" id="visit"><div class="wrap"><div><h2>Timings</h2><table class="hours"><tr><td>Monday to Saturday, morning</td><td>10 am – 1 pm</td></tr><tr><td>Monday to Saturday, evening</td><td>5 pm – 8 pm</td></tr><tr><td>Sunday</td><td>Closed</td></tr></table></div><div><h2>Before you come</h2><div id="faq" style="margin-top:14px"></div></div></div></section>
+<section class="find band" id="find"><div class="wrap"><div><h2>Find the clinic</h2><address><b data-name>Smile Dental Clinic</b><br>12 Sample Road, City Centre<br>Durgapur, West Bengal 713216</address><p class="cap">Sample address. The map shows the City Centre area. Your own address and phone number go here.</p><div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=City+Centre,+Durgapur,+West+Bengal" target="_blank" rel="noopener">Open in Google Maps</a><a class="btn line" href="https://www.google.com/maps/dir/?api=1&amp;destination=City+Centre,+Durgapur,+West+Bengal" target="_blank" rel="noopener">Get directions</a></div></div><iframe title="Map of the clinic area" src="https://www.google.com/maps?q=City+Centre,+Durgapur,+West+Bengal&amp;z=15&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></section>
+</main>
+<footer><div class="wrap"><div><h3 data-name>Smile Dental Clinic</h3><p style="margin-top:8px">Sample website by Sandip Burnwal. No real clinic, doctor or patient is shown.</p></div><button data-chat="" class="line">Book by chat</button></div></footer>
+<button class="float" data-chat="" aria-label="Open the WhatsApp-style demo chat"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.800 13.500L3 21l4.600-1.200A9 9 0 1 0 12 3z"/><path d="M8.500 10.500h7M8.500 13.800h4.500" stroke-linecap="round"/></svg></button>
+<script>
+{ /* Clinic name: add ?clinic=Happy%20Smile (own hosting) or #for-happy-smile (any link) */
+const $ = (i) => document.getElementById(i), draw = (i, a, f) => { $(i).innerHTML = a.map(f).join(''); };
+const setName = () => { const h = location.hash.match(/^#for-([\w-]{2,60})$/), q = new URLSearchParams(location.search).get('clinic'), n = h ? h[1].split('-').filter(Boolean).map((w) => w === 'dr' ? 'Dr.' : w === 'and' ? '&' : w[0].toUpperCase() + w.slice(1)).join(' ') : (q || '').trim().slice(0, 60); if (!n) return; window.clinicName = n; document.querySelectorAll('[data-name]').forEach((e) => { e.textContent = n; }); document.querySelector('.phone .wa-who strong')?.replaceChildren(n); };
+setName(); addEventListener('hashchange', setName);
+document.addEventListener('click', (e) => { const a = e.target.closest('a[href^="#"]'); if (a) { e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView(); } });
+const CARE = {
+  clean: ['Cleaning', 'Tartar and stains that a brush cannot remove are lifted off, then the tooth is polished.', 'One visit, about 30 to 45 minutes', 'Some tickling; sensitive teeth may tingle'],
+  braces: ['Braces', 'A light wire pulls crooked teeth into line, a little at every visit.', 'About 1 to 2 years, a visit each month', 'Tight for a few days after each visit'],
+  implant: ['Implant', 'A small screw replaces the lost root. A post and a new tooth are fixed on top.', 'About 3 to 6 months, with healing time', 'Done under numbing; sore for a few days'],
+  root: ['Root canal', 'The infected part inside the tooth is cleaned, filled and covered with a cap, so your own tooth stays.', 'Usually 1 to 3 visits', 'Done under numbing; tender for a few days'],
+};
+draw('tabs', Object.entries(CARE), ([k, c]) => `<button role="tab" data-k="${k}">${c[0]}</button>`);
+draw('more', [['Fillings', 'Tooth-coloured, usually in one visit.'], ['Children', 'Short, gentle visits and early checks.'], ['Whitening', 'Shade checked before and after.'], ['Dentures', 'Full or part, fitted to your bite.']], (m) => `<div><h3>${m[0]}</h3><p>${m[1]}</p></div>`);
+draw('ticks', ['Explains in Bengali, Hindi or English', 'New gloves and sterilised instruments for each patient', 'Written cost before treatment'], (t) => `<li><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#2a0d1c"/><path d="M7 12.500l3.500 3.500L17 9" fill="none" stroke="#fff" stroke-width="2.500" stroke-linecap="round" stroke-linejoin="round"/></svg>${t}</li>`);
+draw('faq', [['What should I bring?', 'Old X-rays or prescriptions if you have them, and the names of medicines you take.'], ['Will it hurt?', 'The area is numbed for treatments that need it. Tell the doctor at any point and they will stop.'], ['Can I pay by UPI?', 'Yes. UPI, card and cash.'], ['What if I need to change my time?', 'Reply to the reminder in the chat and pick a new time.']], (f) => `<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`);
+$('faq').firstElementChild.open = true;
+const ui = window.clinic3d = { tab: 'clean', v: 0, play: !matchMedia('(prefers-reduced-motion: reduce)').matches }, step = $('step'), play = $('play');
+const icon = () => { play.innerHTML = ui.play ? '<svg width="18" height="18" fill="#fff"><path d="M3 2h4v14H3zM11 2h4v14h-4z"/></svg>' : '<svg width="18" height="18" fill="#fff"><path d="M4 1l13 8-13 8z"/></svg>'; play.setAttribute('aria-label', ui.play ? 'Pause' : 'Play'); };
+ui.show = () => { step.value = ui.v * 100; step.style.setProperty('--p', ui.v * 100 + '%'); };
+const pick = (k) => { ui.tab = k; ui.v = 0; ui.show(); const c = CARE[k]; $('cT').textContent = c[0]; $('cP').textContent = c[1]; $('cW').textContent = c[2]; $('cF').textContent = c[3]; $('cB').textContent = `Book for ${c[0].toLowerCase()}`; $('cB').dataset.chat = c[0]; document.querySelectorAll('#tabs button').forEach((b) => { b.setAttribute('aria-selected', b.dataset.k === k); }); };
+$('tabs').onclick = (e) => { const k = e.target.dataset.k; if (k) { pick(k); ui.play = !matchMedia('(prefers-reduced-motion: reduce)').matches; icon(); } };
+$('tabs').onkeydown = (e) => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; const l = [...$('tabs').children], n = l[(l.indexOf(document.activeElement) + d + l.length) % l.length]; n.focus(); n.click(); };
+step.oninput = () => { ui.play = false; ui.v = step.value / 100; ui.show(); icon(); }; play.onclick = () => { ui.play = !ui.play; if (ui.play && ui.v >= 1) ui.v = 0; icon(); };
+draw('spots', [['all', 'Whole room'], ['chair', 'Chair'], ['screen', 'X-ray screen'], ['wash', 'Wash area']], (s) => `<button data-s="${s[0]}" aria-pressed="${s[0] === 'all'}">${s[1]}</button>`);
+$('spots').onclick = (e) => { const s = e.target.dataset.s; if (!s) return; ui.spot = s; for (const b of $('spots').children) { b.setAttribute('aria-pressed', b === e.target); } };
+window.claude?.hot?.snapshot(() => ({ tab: ui.tab, v: ui.v, play: ui.play })); const back = window.claude?.hot?.data; pick(CARE[back?.tab] ? back.tab : 'clean'); if (back) { ui.v = +back.v || 0; ui.play = !!back.play; ui.show(); } icon();
+/* the round chat button steps aside where it would cover controls */
+const busy = new Set(), aside = new IntersectionObserver((l) => { l.forEach((e) => busy[e.isIntersecting ? 'add' : 'delete'](e.target)); document.querySelector('.float').hidden = busy.size > 0; }, { rootMargin: '-45% 0px 0px' }); document.querySelectorAll('.say,.phone,footer').forEach((e) => aside.observe(e));
+}
+</script>
+<script>
+{ /* the talking doctor: moves silently while on screen, a tap plays him from the start with sound, another tap stops. He says the sample clinic's name, so with another name he stays a still picture */
+const b = document.getElementById('hear'), t = b.querySelector('span'), c = document.getElementById('says'), v = document.getElementById('doc-video'), face = b.closest('.face'), label = c.textContent;
+const lines = [[0, 'Hello! Welcome to Smile Dental Clinic.'], [3.5, 'First, I\'ll show you the problem.'], [5.65, 'Then I\'ll explain your choices,'], [7.45, 'and tell you the cost, before we begin.']];
+const sample = document.querySelector('#find [data-name]').textContent.trim() === 'Smile Dental Clinic';
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let on = false, since = 0, seen = false;
+const text = (s) => { if (c.textContent !== s) c.textContent = s; };
+const quiet = () => { v.muted = true; v.loop = true; if (seen && sample && !calm) v.play().catch(() => {}); else v.pause(); };
+const off = (msg) => { on = false; face.classList.remove('talking'); t.textContent = msg || 'Tap to hear the doctor'; text(label); quiet(); };
+const start = async () => {
+  on = true; since = Date.now(); t.textContent = 'Starting...'; v.loop = false; v.muted = false; v.volume = 1;
+  for (let n = 0; n < 2 && on; n++) { /* one quiet second try if the network drops the file */
+    try { if (n) v.load(); if (v.currentTime) v.currentTime = 0; await v.play(); if (on) { face.classList.add('talking'); t.textContent = 'Stop'; } return; }
+    catch (e) { if (e.name === 'AbortError' && !on) return; }
+  }
+  if (on) off('Tap again to hear the doctor');
+};
+b.hidden = !sample;
+b.onclick = () => { if (!on) start(); else if (Date.now() - since > 700) off(); }; /* a double tap must not stop it */
+v.ontimeupdate = () => { if (on && !v.paused) text(lines.filter((l) => l[0] <= v.currentTime + .1).pop()[1]); };
+v.onended = () => off();
+if (sample) new IntersectionObserver((l, o) => { if (l.at(-1).isIntersecting) { v.preload = 'auto'; o.disconnect(); } }, { rootMargin: '900px' }).observe(face); /* ready before the tap */
+new IntersectionObserver((l) => { seen = l.at(-1).isIntersecting; if (on) { if (!seen) off(); } else quiet(); }, { threshold: .15 }).observe(face);
+}
+</script>
+<script src="chat.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="scenes.js"></script>
+</body>
+</html>
