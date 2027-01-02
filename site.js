@@ -6,16 +6,16 @@
   document.querySelectorAll('[data-name]').forEach((e) => { e.textContent = name; });
 
   const T = [
-    ['smile', 'Teeth whitening', 'Shade checked before and after', '1677026010083-78ec7f1b84ed', '70% 45%', 1],
+    ['smile', 'Teeth whitening', 'Shade checked before and after', '1548661211-e559d8c17537', '50% 35%', 1],
     ['new', 'Implant', 'A new root and a new tooth', '1777444270707-850bfe730c10', '45% 50%'],
     ['care', 'Root canal', 'Save your own tooth', '1777793389944-f7165259a05c', '45% 50%'],
     ['care', 'Cleaning', 'Tartar and stains taken off', '1771442873038-dda05b6ca447', '60% 50%'],
     ['smile', 'Braces and aligners', 'Teeth brought into line, step by step', '1777446899714-c26de766dffd', '30% 50%'],
     ['scan', '3D scan and X-ray', 'See the problem on the screen', '1755526739866-c73f65b82f8e', '40% 50%', 1],
     ['new', 'Crowns and bridges', 'Made to match your own teeth', '1777445826358-f95518f49b44', '45% 50%'],
-    ['care', 'Fillings and tooth pain', 'Find the cause, then repair', '1606811971618-4486d14f3f99', '60% 45%'],
+    ['care', 'Fillings and tooth pain', 'Find the cause, then repair', '1681939278218-a755fb2bf2d3', '60% 30%'],
     ['smile', 'Smile design', 'Talk about what you want to change', '1785860817740-c95735ba03b1', '60% 30%'],
-    ['scan', 'Full check-up', 'Teeth, gums and bite', '1777331903190-341a3dd0441b', '45% 40%'],
+    ['scan', 'Full check-up', 'Teeth, gums and bite', '1697033803887-b1a061290569', '45% 35%'],
   ];
   const kinds = { all: 'All', care: 'Pain and care', smile: 'Smile', new: 'Missing teeth', scan: 'Scans and check-up' }; let kind = 'all';
   const about = {
@@ -37,9 +37,9 @@
   const H = [
     ['Implant', 'A missing tooth, filled from the root up', 'See each step in 3D first, then meet the dentist.', '1771442873035-474765b40ac6', '50% 40%', 24],
     ['3D scan and X-ray', 'See your teeth the way your dentist does', 'The scan opens on the screen and the problem is explained to you.', '1777443726993-8f9c8e96e46e', '50% 45%', 26],
-    ['Teeth whitening', 'A brighter smile, one shade at a time', 'Your shade is checked before and after. Pick a day that suits you.', '', '50% 40%', 24],
-    ['Full check-up', 'Know what will be done before it starts', 'The dentist shows you the problem and tells you the cost first.', '', '50% 40%', 22],
-    ['Braces and aligners', 'Straighter teeth, a little at every visit', 'Wires or clear aligners. See which one suits your day.', '1609840113929-b130355987e1', '50% 30%', 34],
+    ['Teeth whitening', 'A brighter smile, one shade at a time', 'Your shade is checked before and after. Pick a day that suits you.', '', '50% 35%', 24],
+    ['Full check-up', 'Know what will be done before it starts', 'The dentist shows you the problem and tells you the cost first.', '', '45% 30%', 24],
+    ['Braces and aligners', 'Straighter teeth, a little at every visit', 'Wires or clear aligners. See which one suits your day.', '', '45% 50%', 38],
     ['Root canal', 'Tooth pain at night? Book before you sleep', 'Choose the first free time. The dentist finds the cause first.', '', '50% 45%', 26],
   ].map((s) => ({ name: s[0], head: s[1], sub: s[2], t: T.find((t) => t[1] === s[0]), pic: s[3], pos: s[4], shift: s[5] || 0 }));
   const still = matchMedia('(prefers-reduced-motion:reduce)').matches; let at = 0, asked = 0, miss = 0, held = still;
