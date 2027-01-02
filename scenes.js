@@ -3,7 +3,7 @@
 const T = window.THREE, calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const { hypot, min, max, abs, sin, cos, PI } = Math;
 const clamp = (v, a = 0, b = 1) => min(b, max(a, v)), mix = (a, b, t) => a + (b - a) * t, ease = (t) => t * t * (3 - 2 * t), span = (v, a, b) => ease(clamp((v - a) / (b - a)));
-const C = { blush: 0xffc9bd, coral: 0xff7f69, cobalt: 0x1329ff, ink: 0x2a0d1c };
+const C = { blush: 0xffc9bd, coral: 0xe79a2f, cobalt: 0x0a7f7c, ink: 0x2a0d1c };
 
 /* ---------- shapes from distance functions ---------- */
 const smin = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return min(a, b) - h * h * k * .25; };
